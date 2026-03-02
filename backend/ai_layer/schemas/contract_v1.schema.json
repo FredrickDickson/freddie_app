@@ -1,0 +1,202 @@
+{
+  "$id": "https://freddie.example/schemas/contracts/gh-residential-lease/v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ghana Residential Lease Contract (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_type",
+    "jurisdiction",
+    "language",
+    "parties",
+    "property",
+    "lease_term",
+    "rent",
+    "deposit",
+    "termination",
+    "clauses",
+    "signatures",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "GH_RES_LEASE_V1"
+    },
+    "contract_type": {
+      "type": "string",
+      "const": "RESIDENTIAL_LEASE"
+    },
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country", "governing_law"],
+      "properties": {
+        "country": { "type": "string", "const": "Ghana" },
+        "governing_law": { "type": "string", "const": "Ghana" }
+      }
+    },
+    "language": { "type": "string", "default": "en" },
+    "parties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["landlord", "tenant"],
+      "properties": {
+        "landlord": { "$ref": "#/$defs/person" },
+        "tenant": { "$ref": "#/$defs/person" }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "type", "description"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "type": {
+          "type": "string",
+          "enum": ["APARTMENT", "HOUSE", "ROOM", "STUDIO", "OTHER"]
+        },
+        "description": { "type": "string", "minLength": 10 },
+        "fixtures_and_fittings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "lease_term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_date", "duration_months"],
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "duration_months": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "end_date": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "rent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "monthly_amount",
+        "payment_frequency",
+        "advance_months",
+        "payment_method",
+        "due_day_of_month"
+      ],
+      "properties": {
+        "currency": { "type": "string", "const": "GHS" },
+        "monthly_amount": { "type": "number", "exclusiveMinimum": 0 },
+        "payment_frequency": { "type": "string", "const": "MONTHLY" },
+        "advance_months": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "payment_method": {
+          "type": "string",
+          "enum": ["MOBILE_MONEY", "BANK_TRANSFER", "CASH", "CHEQUE", "OTHER"]
+        },
+        "payment_details": { "type": ["string", "null"] },
+        "due_day_of_month": { "type": "integer", "minimum": 1, "maximum": 28 }
+      }
+    },
+    "deposit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "amount", "refund_terms"],
+      "properties": {
+        "currency": { "type": "string", "const": "GHS" },
+        "amount": { "type": "number", "minimum": 0 },
+        "refund_terms": { "type": "string", "minLength": 10 }
+      }
+    },
+    "termination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notice_period_months", "grounds", "handover_requirements"],
+      "properties": {
+        "notice_period_months": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "grounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "handover_requirements": { "type": "string", "minLength": 10 }
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/clause" }
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["landlord", "tenant"],
+      "properties": {
+        "landlord": { "$ref": "#/$defs/signature_placeholder" },
+        "tenant": { "$ref": "#/$defs/signature_placeholder" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "created_by_user_id"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "created_by_user_id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "const": "AI_LAYER" }
+      }
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "address", "kyc_id"],
+      "properties": {
+        "full_name": { "type": "string", "minLength": 3 },
+        "address": { "$ref": "#/$defs/address" },
+        "phone": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"], "format": "email" },
+        "kyc_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line1", "city", "region", "country"],
+      "properties": {
+        "line1": { "type": "string", "minLength": 3 },
+        "line2": { "type": ["string", "null"] },
+        "city": { "type": "string", "minLength": 2 },
+        "region": { "type": "string", "minLength": 2 },
+        "country": { "type": "string", "const": "Ghana" },
+        "postal_code": { "type": ["string", "null"] }
+      }
+    },
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clause_id", "title", "content", "editable"],
+      "properties": {
+        "clause_id": { "type": "string", "minLength": 3 },
+        "title": { "type": "string", "minLength": 3 },
+        "content": { "type": "string", "minLength": 10 },
+        "editable": { "type": "boolean" }
+      }
+    },
+    "signature_placeholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signer_name", "kyc_id", "signature_status"],
+      "properties": {
+        "signer_name": { "type": "string" },
+        "kyc_id": { "type": "string" },
+        "signature_status": { "type": "string", "const": "PENDING" },
+        "signature_provider": { "type": ["string", "null"] },
+        "signature_envelope_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
+

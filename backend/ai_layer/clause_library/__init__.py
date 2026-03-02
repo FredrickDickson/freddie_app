@@ -1,0 +1,2 @@
+"""Hardcoded clause library (versioned)."""
+

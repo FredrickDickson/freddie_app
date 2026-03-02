@@ -1,0 +1,121 @@
+{
+  "CL-001": {
+    "category": "Core",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Parties",
+    "template": "This Tenancy Agreement is made between {{landlord_name}}, of {{landlord_address}} (hereinafter referred to as \"the Landlord\") and {{tenant_name}}, of {{tenant_address}} (hereinafter referred to as \"the Tenant\")."
+  },
+  "CL-002": {
+    "category": "Core",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Description of Premises",
+    "template": "The Landlord hereby lets to the Tenant the residential premises situated at {{property_address}}, together with all fixtures and fittings therein, for residential purposes only."
+  },
+  "CL-003": {
+    "category": "Term",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Term of Tenancy",
+    "template": "The tenancy shall commence on {{start_date}} and shall continue for a period of {{duration_months}} months, unless terminated earlier in accordance with this Agreement."
+  },
+  "CL-004": {
+    "category": "Financial",
+    "mandatory": true,
+    "risk": "medium",
+    "title": "Rent",
+    "template": "The Tenant shall pay to the Landlord rent in the sum of GHS {{rent_amount}}, payable in advance {{payment_frequency}}, without deduction."
+  },
+  "CL-005": {
+    "category": "Financial",
+    "mandatory": true,
+    "risk": "high",
+    "title": "Advance Rent (Act 220 Compliance)",
+    "template": "The advance payment of rent shall not exceed {{advance_period}} months, in compliance with the Rent Act, 1963 (Act 220)."
+  },
+  "CL-006": {
+    "category": "Financial",
+    "mandatory": false,
+    "risk": "medium",
+    "title": "Security Deposit",
+    "template": "The Tenant shall pay a refundable security deposit of GHS {{deposit_amount}}, which shall be returned upon lawful termination of the tenancy, subject to deductions for damage beyond fair wear and tear."
+  },
+  "CL-007": {
+    "category": "Services",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Utilities",
+    "template": "The Tenant shall be responsible for the payment of electricity, water, internet, and any other utilities consumed on the premises during the tenancy."
+  },
+  "CL-008": {
+    "category": "Use",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Use of Premises",
+    "template": "The premises shall be used exclusively for residential purposes and shall not be used for any illegal or commercial activity."
+  },
+  "CL-009": {
+    "category": "Maintenance",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Maintenance by Tenant",
+    "template": "The Tenant shall keep the premises in a clean and tenantable condition and shall be responsible for minor repairs arising from ordinary use."
+  },
+  "CL-010": {
+    "category": "Maintenance",
+    "mandatory": true,
+    "risk": "medium",
+    "title": "Structural Repairs",
+    "template": "The Landlord shall be responsible for major structural repairs, excluding damage caused by the Tenant’s negligence or misuse."
+  },
+  "CL-011": {
+    "category": "Rights",
+    "mandatory": true,
+    "risk": "medium",
+    "title": "Quiet Enjoyment",
+    "template": "The Tenant shall peaceably and quietly enjoy the premises without interruption by the Landlord, subject to the terms of this Agreement."
+  },
+  "CL-012": {
+    "category": "Rights",
+    "mandatory": false,
+    "risk": "medium",
+    "title": "Right of Entry",
+    "template": "The Landlord may enter the premises upon giving {{notice_period}} hours’ notice for inspection, repairs, or emergencies."
+  },
+  "CL-013": {
+    "category": "Termination",
+    "mandatory": true,
+    "risk": "high",
+    "title": "Termination by Notice",
+    "template": "Either party may terminate this tenancy by giving {{notice_period}} months’ written notice or payment of rent in lieu thereof."
+  },
+  "CL-014": {
+    "category": "Enforcement",
+    "mandatory": true,
+    "risk": "high",
+    "title": "Breach",
+    "template": "Any material breach of this Agreement shall entitle the non-breaching party to seek remedies available under the laws of Ghana."
+  },
+  "CL-015": {
+    "category": "Use",
+    "mandatory": false,
+    "risk": "medium",
+    "title": "Subletting",
+    "template": "The Tenant shall not assign or sublet the premises without the prior written consent of the Landlord."
+  },
+  "CL-016": {
+    "category": "Legal",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Governing Law",
+    "template": "This Agreement shall be governed by and construed in accordance with the laws of the Republic of Ghana."
+  },
+  "CL-017": {
+    "category": "Execution",
+    "mandatory": true,
+    "risk": "low",
+    "title": "Execution",
+    "template": "IN WITNESS WHEREOF, the parties hereto have executed this Agreement on the date first above written."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$id": "https://freddie.example/schemas/contracts/gh-residential-lease-inputs/v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contract Inputs (Ghana Residential Lease) v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "landlord",
+    "tenant",
+    "property",
+    "lease_term",
+    "rent",
+    "deposit",
+    "termination"
+  ],
+  "properties": {
+    "landlord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "address", "kyc_id"],
+      "properties": {
+        "full_name": { "type": "string", "minLength": 3 },
+        "kyc_id": { "type": "string", "minLength": 1 },
+        "address": { "$ref": "#/$defs/address" },
+        "phone": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"], "format": "email" }
+      }
+    },
+    "tenant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "address", "kyc_id"],
+      "properties": {
+        "full_name": { "type": "string", "minLength": 3 },
+        "kyc_id": { "type": "string", "minLength": 1 },
+        "address": { "$ref": "#/$defs/address" },
+        "phone": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"], "format": "email" }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "type", "description"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "type": {
+          "type": "string",
+          "enum": ["APARTMENT", "HOUSE", "ROOM", "STUDIO", "OTHER"]
+        },
+        "description": { "type": "string", "minLength": 10 },
+        "fixtures_and_fittings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "lease_term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_date", "duration_months"],
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "duration_months": { "type": "integer", "minimum": 1, "maximum": 120 }
+      }
+    },
+    "rent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["monthly_amount", "advance_months", "payment_method", "due_day_of_month"],
+      "properties": {
+        "monthly_amount": { "type": "number", "exclusiveMinimum": 0 },
+        "advance_months": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "payment_method": {
+          "type": "string",
+          "enum": ["MOBILE_MONEY", "BANK_TRANSFER", "CASH", "CHEQUE", "OTHER"]
+        },
+        "payment_details": { "type": ["string", "null"] },
+        "due_day_of_month": { "type": "integer", "minimum": 1, "maximum": 28 }
+      }
+    },
+    "deposit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "refund_terms"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "refund_terms": { "type": "string", "minLength": 10 }
+      }
+    },
+    "termination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notice_period_months", "grounds", "handover_requirements"],
+      "properties": {
+        "notice_period_months": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "grounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "handover_requirements": { "type": "string", "minLength": 10 }
+      }
+    },
+    "requested_clauses": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line1", "city", "region", "country"],
+      "properties": {
+        "line1": { "type": "string", "minLength": 3 },
+        "line2": { "type": ["string", "null"] },
+        "city": { "type": "string", "minLength": 2 },
+        "region": { "type": "string", "minLength": 2 },
+        "country": { "type": "string", "const": "Ghana" },
+        "postal_code": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
+
